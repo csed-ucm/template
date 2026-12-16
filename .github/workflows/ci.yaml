@@ -1,0 +1,72 @@
+# Minimum CI — stack-agnostic placeholder.
+# Replace the "placeholder" job with your stack's real lint/test setup, and
+# add an equivalent job per toolchain. Examples below (commented) show the
+# common CSED stacks; keep this file minimal.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # ----------------------------------------------------------------------
+  # Docs build: catches frontmatter/nav/TOML errors early, no runtime needed.
+  # ----------------------------------------------------------------------
+  docs:
+    name: Docs build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Install zensical
+        run: pip install zensical
+      - name: Build site
+        run: zensical build
+
+  # ----------------------------------------------------------------------
+  # Lint + test placeholder — uncomment and adapt when a language is added.
+  # ----------------------------------------------------------------------
+
+  # python-uv:
+  #   name: Lint & test (Python / uv)
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: astral-sh/setup-uv@v5
+  #     - name: Sync
+  #       run: uv sync --frozen
+  #     - name: Lint
+  #       run: uv run ruff check .
+  #     - name: Test
+  #       run: uv run pytest -q
+
+  # node:
+  #   name: Lint & test (Node)
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - uses: actions/setup-node@v4
+  #       with:
+  #         node-version: 22
+  #     - run: npm ci
+  #     - run: npm run lint
+  #     - run: npm test -- --watch=false
+
+  placeholder:
+    name: Lint & test (configure per stack)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Placeholder
+        run: |
+          echo "Add your stack's lint/test job (see commented examples)."
+          exit 1
