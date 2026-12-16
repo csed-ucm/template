@@ -69,4 +69,4 @@ jobs:
       - name: Placeholder
         run: |
           echo "Add your stack's lint/test job (see commented examples)."
-          exit 1
+          echo "This placeholder intentionally succeeds so CI starts green."
